@@ -4,10 +4,11 @@ A modular Python repository focused on RFC-compliant network signaling, Layer-2 
 
 ---
 
-## Core Repository Architecture
+# Core Repository Architecture
 
 | Engineering Directory | Operational Focus & Verified Modules |
 | :--- | :--- |
+| **`00_Design_Blueprints_Pseudocode`** | Language-agnostic logic gates, state-machine flowcharts, and architectural pseudocode drafted prior to implementation. |
 | **`01_Advanced_Network_Automation`** | RFC 9132 DDoS Open Threat Signaling (DOTS) client implementations, mitigation request handlers, and structured API payload workflows. |
 | **`02_Computer_Science_Foundations`** | Core Python data structures, sequence manipulation, hash-map lookup tables, and deterministic control-flow patterns. |
 | **`03_Custom_Protocol_Suites`** | Layer-2 VLAN rogue-port auditing utilities (`vlan_rogue_hunter.py`) and custom protocol state/payload schemas. |
@@ -15,7 +16,6 @@ A modular Python repository focused on RFC-compliant network signaling, Layer-2 
 | **`05_Nornir_Automation_Frameworks`** | Multi-threaded network automation workflows utilizing Nornir inventory management, task runners, and structured configuration state checks. |
 | **`06_Telemetry_Packet_Parsing`** | Structured telemetry parsing and network state extraction utilities. |
 | **`tests`** | Automated `pytest` unit test suite validating edge-case handling, schema integrity, and deterministic outputs. |
-| **`00_Design_Blueprints_Pseudocode`** | Language-agnostic logic gates, state-machine flowcharts, and architectural pseudocode drafted prior to implementation. |
 | **`Assets`** | Reference syllabus outlines and architectural diagrams. |
 
 ---
