@@ -3,19 +3,32 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Environments & IDEs
+# Virtual environments
 .venv/
 venv/
+ENV/
+env/
+
+# IDE & Editor settings
 .idea/
-*.local
-PCAP/.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
 
-# System Logs
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Logs & Runtime Artifacts
 *.log
-# Private Project Sandbox
-GitHub_Projects/
+logs/
 
-# Cryptographic & Tactical Private Assets
-*Drone*
-Drone_Projects/
+# Testing & Coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
 
