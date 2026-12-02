@@ -11,12 +11,14 @@ import ipaddress
 
 class DOTSValidationError(Exception):
     """Raised when mitigation payload elements violate RFC 9132 criteria."""
+
     pass
 
 
 @dataclass(frozen=True)
 class InterfaceTelemetry:
     """Enforces mathematical typing and validation onto structural metrics."""
+
     interface_name: str
     ingress_mbps: float
     egress_mbps: float
@@ -31,7 +33,9 @@ class InterfaceTelemetry:
             try:
                 ipaddress.ip_address(ip)
             except ValueError as err:
-                raise DOTSValidationError(f"Invalid network target address: {ip}") from err
+                raise DOTSValidationError(
+                    f"Invalid network target address: {ip}"
+                ) from err
 
     @property
     def is_threshold_crossed(self) -> bool:
@@ -42,6 +46,7 @@ class InterfaceTelemetry:
 @dataclass
 class DOTSSignalPayload:
     """Structures standard data formatting frames strictly matching RFC 9132 specifications."""
+
     mitigation_id: int
     target_clnt: List[str]
     severity: int = 3  # Default operational severity: High
@@ -59,10 +64,10 @@ class DOTSSignalPayload:
                     {
                         "mid": self.mitigation_id,
                         "target-prefix": self.target_clnt,
-                        "client-side-mitigation": True
+                        "client-side-mitigation": True,
                     }
                 ],
-                "mitigation-start-hint": True
+                "mitigation-start-hint": True,
             }
         }
 
@@ -77,21 +82,24 @@ def detect_attach_telemetry(interface_data: Dict[str, Any]) -> InterfaceTelemetr
         ingress_mbps=float(interface_data.get("ingress", 0.0)),
         egress_mbps=float(interface_data.get("egress", 0.0)),
         threshold_mbps=float(interface_data.get("threshold", 1000.0)),
-        target_ips=interface_data.get("targets", [])
+        target_ips=interface_data.get("targets", []),
     )
     telemetry.validate_targets()
     return telemetry
 
 
-def build_dots_signal_payload(telemetry: InterfaceTelemetry, mitigation_id: int) -> DOTSSignalPayload:
+def build_dots_signal_payload(
+    telemetry: InterfaceTelemetry, mitigation_id: int
+) -> DOTSSignalPayload:
     """
     Step 2: Construct the RFC payload.
     Converts telemetry violations into validated structural output profiles.
     """
     if not telemetry.is_threshold_crossed:
-        raise DOTSValidationError("Payload assembly rejected: Interface thresholds running clear.")
+        raise DOTSValidationError(
+            "Payload assembly rejected: Interface thresholds running clear."
+        )
 
     return DOTSSignalPayload(
-        mitigation_id=mitigation_id,
-        target_clnt=telemetry.target_ips
+        mitigation_id=mitigation_id, target_clnt=telemetry.target_ips
     )
